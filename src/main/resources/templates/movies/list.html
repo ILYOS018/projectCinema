@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Afisha</title>
+    <th:block th:replace="~{fragments/header :: head}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<h1>Afisha</h1>
+
+<form th:action="@{/movies}" method="get">
+    <select name="genre">
+        <option value="">Hammasi</option>
+        <option value="ACTION" th:selected="${genre?.name() == 'ACTION'}">Jangari</option>
+        <option value="COMEDY" th:selected="${genre?.name() == 'COMEDY'}">Komediya</option>
+        <option value="DRAMA" th:selected="${genre?.name() == 'DRAMA'}">Drama</option>
+        <option value="CARTOON" th:selected="${genre?.name() == 'CARTOON'}">Multfilm</option>
+        <option value="HORROR" th:selected="${genre?.name() == 'HORROR'}">Qo'rqinchli</option>
+    </select>
+    <button type="submit">Ko'rsatish</button>
+</form>
+
+<p th:if="${recent != null and !recent.isEmpty()}">
+    <i>Yaqinda ko'rganlaringiz:</i>
+    <span th:each="r, st : ${recent}">
+        <a th:href="@{/movies/{id}(id=${r.id})}" th:text="${r.title}"></a>
+        <span th:if="${!st.last}">, </span>
+    </span>
+</p>
+
+<br>
+
+<table class="list">
+    <tr>
+        <th>Poster</th>
+        <th>Nomi</th>
+        <th>Janr</th>
+        <th>Davomiyligi (daq.)</th>
+        <th>Yosh chegarasi</th>
+    </tr>
+    <tr th:each="m : ${movies}">
+        <td>
+            <img th:if="${m.poster != null}" th:src="@{/movies/poster/{n}(n=${m.poster})}" width="60" alt="poster">
+            <span th:if="${m.poster == null}">-</span>
+        </td>
+        <td><a th:href="@{/movies/{id}(id=${m.id})}" th:text="${m.title}"></a></td>
+        <td><span th:replace="~{fragments/header :: genre(${m.genre})}"></span></td>
+        <td th:text="${m.durationMinutes}"></td>
+        <td th:text="${m.ageLimit} + '+'" th:classappend="${m.ageLimit >= 18} ? 'adult'"></td>
+    </tr>
+</table>
+</body>
+</html>

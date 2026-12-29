@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>404 - Topilmadi</title>
+    <th:block th:replace="~{fragments/header :: head}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<h1>404 - Sahifa yoki ma'lumot topilmadi</h1>
+<p th:text="${message != null ? message : 'So\'ralgan obyekt mavjud emas.'}"></p>
+<p><a th:href="@{/movies}">Afishaga qaytish</a></p>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Film qo'shish</title>
+    <th:block th:replace="~{fragments/header :: head}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<h1>Film qo'shish</h1>
+
+<form class="form" th:action="@{/movies/add}" method="post" enctype="multipart/form-data">
+    <label for="title">Nomi</label>
+    <input id="title" name="title" required>
+
+    <label for="genre">Janr</label>
+    <select id="genre" name="genre">
+        <option value="ACTION">Jangari</option>
+        <option value="COMEDY">Komediya</option>
+        <option value="DRAMA">Drama</option>
+        <option value="CARTOON">Multfilm</option>
+        <option value="HORROR">Qo'rqinchli</option>
+    </select>
+
+    <label for="durationMinutes">Davomiyligi</label>
+    <input id="durationMinutes" type="number" name="durationMinutes" required min="1">
+
+    <label for="ageLimit">Yosh chegarasi</label>
+    <input id="ageLimit" type="number" name="ageLimit" required min="0">
+
+    <label for="file">Poster</label>
+    <input id="file" type="file" name="file" accept="image/*">
+
+    <button type="submit">Saqlash</button>
+</form>
+
+<p><a th:href="@{/movies}">Orqaga</a></p>
+</body>
+</html>

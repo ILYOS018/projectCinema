@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        hr { border: 0; border-top: 1px solid #ccc; margin: 14px 0; }
+        table.list { border-collapse: collapse; }
+        .list th, .list td { border: 1px solid #999; padding: 6px 12px; text-align: left; }
+        .form { display: grid; grid-template-columns: 160px 300px; gap: 10px; }
+        .form button { grid-column: 2; justify-self: start; }
+        .adult { color: #b22; font-weight: bold; }
+    </style>
+</head>
+<body>
+<header th:fragment="header">
+    <b>PDP Kino</b> |
+    <a th:href="@{/movies}">Afisha</a> |
+    <a th:href="@{/movies/add}">Film qo'shish</a>
+    <hr>
+</header>
+
+<span th:fragment="genre(g)" th:switch="${g.name()}">
+    <span th:case="'ACTION'">Jangari</span>
+    <span th:case="'COMEDY'">Komediya</span>
+    <span th:case="'DRAMA'">Drama</span>
+    <span th:case="'CARTOON'">Multfilm</span>
+    <span th:case="'HORROR'">Qo'rqinchli</span>
+</span>
+</body>
+</html>
